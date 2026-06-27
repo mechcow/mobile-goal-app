@@ -16,7 +16,7 @@ interface GoalFormProps {
   index: number;
 }
 
-const validUnits = ['km', 'miles', 'lbs', 'kg'];
+const validUnits = ['km', 'miles', 'mins', 'lbs', 'kg'];
 
 const GoalForm: React.FC<GoalFormProps> = ({
   goal,
@@ -137,10 +137,13 @@ const getStyles = (colorScheme: 'light' | 'dark' | null | undefined) => {
     goalContainer: {
       marginBottom: 20,
       padding: 15,
-      borderRadius: 10,
+      borderRadius: 24,
       backgroundColor: colors.card,
-      borderWidth: 1,
-      borderColor: colors.border,
+      shadowColor: 'rgba(0, 50, 75, 1)',
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.06,
+      shadowRadius: 16,
+      elevation: 2,
     },
     goalHeader: {
       flexDirection: 'row',
@@ -165,17 +168,14 @@ const getStyles = (colorScheme: 'light' | 'dark' | null | undefined) => {
       marginBottom: 10,
     },
     input: {
-      height: 40,
-      borderColor: colors.border,
-      borderWidth: 1,
-      paddingHorizontal: 10,
-      borderRadius: 5,
+      height: 44,
+      paddingHorizontal: 14,
+      borderRadius: 12,
       color: colors.text,
-      backgroundColor: colors.background,
+      backgroundColor: colors.surfaceContainerLow ?? '#e6f2ff',
     },
     inputError: {
-      borderColor: '#dc3545',
-      borderWidth: 2,
+      backgroundColor: '#fff0f0',
     },
     errorText: {
       color: '#dc3545',
@@ -187,22 +187,19 @@ const getStyles = (colorScheme: 'light' | 'dark' | null | undefined) => {
       color: colors.placeholderTextColor,
     },
     datePickerButton: {
-      height: 40,
+      height: 44,
       justifyContent: 'center',
-      borderColor: colors.border,
-      borderWidth: 1,
-      paddingHorizontal: 10,
-      borderRadius: 5,
-      backgroundColor: colors.background,
+      paddingHorizontal: 14,
+      borderRadius: 12,
+      backgroundColor: colors.surfaceContainerLow ?? '#e6f2ff',
     },
     datePickerButtonText: {
       color: colors.text,
     },
     unitPickerContainer: {
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 5,
-      backgroundColor: colors.background,
+      borderRadius: 12,
+      backgroundColor: colors.surfaceContainerLow ?? '#e6f2ff',
+      overflow: 'hidden',
     },
     picker: {
       height: 50,

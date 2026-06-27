@@ -130,10 +130,13 @@ const getStyles = (colorScheme: 'light' | 'dark' | null | undefined) => {
     goalCard: {
       backgroundColor: colors.card,
       padding: 20,
-      borderRadius: 15,
+      borderRadius: 24,
       marginBottom: 20,
-      borderWidth: 1,
-      borderColor: colors.border,
+      shadowColor: 'rgba(0, 50, 75, 1)',
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.06,
+      shadowRadius: 16,
+      elevation: 2,
     },
     goalHeader: {
       flexDirection: 'row',
@@ -212,9 +215,7 @@ const getStyles = (colorScheme: 'light' | 'dark' | null | undefined) => {
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: colors.background,
-      borderRadius: 16,
-      borderWidth: 1,
-      borderColor: colors.border,
+      borderRadius: 20,
     },
     noDataText: {
       fontSize: 16,
