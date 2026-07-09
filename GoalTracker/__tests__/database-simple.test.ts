@@ -40,7 +40,7 @@ describe('Database Functions - Simple Tests', () => {
       
       expect(SQLite.openDatabaseSync).toHaveBeenCalledWith('goals.db');
       expect(mockExecAsync).toHaveBeenCalledWith(
-        'CREATE TABLE IF NOT EXISTS goals (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, description TEXT, targetDate TEXT, targetNumber REAL, targetUnit TEXT, completed INTEGER DEFAULT 0, photos TEXT);'
+        "CREATE TABLE IF NOT EXISTS goals (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, description TEXT, targetDate TEXT, targetNumber REAL, targetUnit TEXT, completed INTEGER DEFAULT 0, photos TEXT, direction TEXT DEFAULT 'up');"
       );
     });
 
@@ -61,12 +61,13 @@ describe('Database Functions - Simple Tests', () => {
       const result = await saveGoal('Test Goal', 'Test Description', '2024-12-31', 10, 'km');
       
       expect(mockRunAsync).toHaveBeenCalledWith(
-        'INSERT INTO goals (name, description, targetDate, targetNumber, targetUnit, completed) VALUES (?, ?, ?, ?, ?, 0);',
+        'INSERT INTO goals (name, description, targetDate, targetNumber, targetUnit, completed, direction) VALUES (?, ?, ?, ?, ?, 0, ?);',
         'Test Goal',
         'Test Description',
         '2024-12-31',
         10,
-        'km'
+        'km',
+        'up'
       );
       expect(result.lastInsertRowId).toBe(1);
     });
@@ -84,12 +85,13 @@ describe('Database Functions - Simple Tests', () => {
       const result = await saveGoal('Test Goal', 'Test Description', '2024-12-31', -5, 'km');
       
       expect(mockRunAsync).toHaveBeenCalledWith(
-        'INSERT INTO goals (name, description, targetDate, targetNumber, targetUnit, completed) VALUES (?, ?, ?, ?, ?, 0);',
+        'INSERT INTO goals (name, description, targetDate, targetNumber, targetUnit, completed, direction) VALUES (?, ?, ?, ?, ?, 0, ?);',
         'Test Goal',
         'Test Description',
         '2024-12-31',
         -5,
-        'km'
+        'km',
+        'up'
       );
       expect(result.lastInsertRowId).toBe(1);
     });
@@ -100,12 +102,13 @@ describe('Database Functions - Simple Tests', () => {
       const result = await saveGoal('Test Goal', 'Test Description', '2024-12-31', 0, 'km');
       
       expect(mockRunAsync).toHaveBeenCalledWith(
-        'INSERT INTO goals (name, description, targetDate, targetNumber, targetUnit, completed) VALUES (?, ?, ?, ?, ?, 0);',
+        'INSERT INTO goals (name, description, targetDate, targetNumber, targetUnit, completed, direction) VALUES (?, ?, ?, ?, ?, 0, ?);',
         'Test Goal',
         'Test Description',
         '2024-12-31',
         0,
-        'km'
+        'km',
+        'up'
       );
       expect(result.lastInsertRowId).toBe(1);
     });
