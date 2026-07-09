@@ -218,7 +218,7 @@ export default function GoalsTab() {
                 <View style={styles.goalRowBody}>
                   <Text style={styles.goalRowName}>{goal.name}</Text>
                   <View style={styles.progressTrack}>
-                    <View style={[styles.progressFill, { width: `${goal.progressPercentage}%` as any }]} />
+                    <View style={[styles.progressFill, { width: `${Math.min(goal.progressPercentage, 100)}%` as any }]} />
                   </View>
                   <Text style={styles.goalRowMeta}>
                     {goal.progressPercentage.toFixed(0)}% · Target: {goal.targetNumber} {goal.targetUnit}

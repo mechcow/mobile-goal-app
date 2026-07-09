@@ -1,7 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import {
   Alert,
@@ -24,7 +24,8 @@ type MaterialIconName = React.ComponentProps<typeof MaterialIcons>['name'];
 
 interface GoalProgressEntry {
   goalId: number;
-  currentValue: number;
+  // Raw input text, parsed on save — keeps in-progress decimals like "39." intact
+  currentValue: string;
   date: string;
 }
 
@@ -35,6 +36,7 @@ function getGoalIcon(unit: string): MaterialIconName {
 }
 
 export default function TrackingTab() {
+  const router = useRouter();
   const [goals, setGoals] = useState<Goal[]>([]);
   const [photo, setPhoto] = useState<string | null>(null);
   const [goalProgress, setGoalProgress] = useState<GoalProgressEntry[]>([]);
@@ -77,7 +79,7 @@ export default function TrackingTab() {
       setGoalProgress(
         fetched.map((g: Goal) => ({
           goalId: g.id,
-          currentValue: 0,
+          currentValue: '',
           date: new Date().toISOString().split('T')[0],
         }))
       );
@@ -114,9 +116,14 @@ export default function TrackingTab() {
   };
 
   const handleProgressChange = (goalId: number, value: string) => {
-    const num = value === '' ? 0 : parseFloat(value);
+    // Keep digits and a single decimal point; normalize comma keyboards
+    const sanitized = value.replace(',', '.').replace(/[^0-9.]/g, '');
+    const firstDot = sanitized.indexOf('.');
+    const cleaned = firstDot === -1
+      ? sanitized
+      : sanitized.slice(0, firstDot + 1) + sanitized.slice(firstDot + 1).replace(/\./g, '');
     setGoalProgress(prev =>
-      prev.map(p => (p.goalId === goalId ? { ...p, currentValue: isNaN(num) ? 0 : num } : p))
+      prev.map(p => (p.goalId === goalId ? { ...p, currentValue: cleaned } : p))
     );
   };
 
@@ -125,7 +132,9 @@ export default function TrackingTab() {
     try {
       const date = new Date().toISOString().split('T')[0];
 
-      const entries = goalProgress.filter(p => p.currentValue > 0);
+      const entries = goalProgress
+        .map(p => ({ ...p, numericValue: parseFloat(p.currentValue) }))
+        .filter(p => !isNaN(p.numericValue) && p.numericValue > 0);
       if (entries.length === 0 && !photo) {
         Alert.alert('Nothing to Save', 'Enter a progress value or take a photo first.');
         setIsSubmitting(false);
@@ -134,7 +143,7 @@ export default function TrackingTab() {
 
       // Save progress entries first
       for (const entry of entries) {
-        await saveGoalProgress(entry.goalId, entry.currentValue, date);
+        await saveGoalProgress(entry.goalId, entry.numericValue, date);
       }
 
       // Attach photo only to goals that received progress this save.
@@ -154,8 +163,11 @@ export default function TrackingTab() {
       setTimeout(() => setSuccessMsg(null), 2500);
 
       // Reset progress inputs but keep photo visible, then re-fetch to confirm persistence
-      setGoalProgress(prev => prev.map(p => ({ ...p, currentValue: 0 })));
+      setGoalProgress(prev => prev.map(p => ({ ...p, currentValue: '' })));
       await fetchGoals();
+
+      // Take the user to the progress overview to see the result of their save
+      router.push('/(tabs)/progress' as any);
     } catch (e) {
       console.error('handleSave error:', e);
       Alert.alert('Error', 'Failed to save progress. Please try again.');
@@ -251,8 +263,8 @@ export default function TrackingTab() {
                       style={styles.progressInput}
                       placeholder="0.0"
                       placeholderTextColor={Colors.outlineVariant}
-                      keyboardType="numeric"
-                      value={entry?.currentValue ? entry.currentValue.toString() : ''}
+                      keyboardType="decimal-pad"
+                      value={entry?.currentValue ?? ''}
                       onChangeText={v => handleProgressChange(goal.id, v)}
                     />
                     <View style={styles.unitBadge}>

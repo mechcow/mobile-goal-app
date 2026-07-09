@@ -199,7 +199,7 @@ export default function ProgressTab() {
 
                     {/* Progress bar */}
                     <View style={styles.metricProgressTrack}>
-                      <View style={[styles.metricProgressFill, { width: `${goal.progressPercentage}%` as any }]} />
+                      <View style={[styles.metricProgressFill, { width: `${Math.min(goal.progressPercentage, 100)}%` as any }]} />
                     </View>
 
                     <View style={styles.metricFooter}>

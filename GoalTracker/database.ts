@@ -92,6 +92,19 @@ export const updateGoalPhotos = async (goalId: number, photos: GoalPhoto[]) => {
   }
 };
 
+export const updateGoalDirection = async (goalId: number, direction: 'up' | 'down') => {
+  try {
+    await getDatabase().runAsync(
+      'UPDATE goals SET direction = ? WHERE id = ?;',
+      direction,
+      goalId
+    );
+  } catch (error) {
+    console.error('Error updating goal direction:', error);
+    throw error;
+  }
+};
+
 export const saveGoalProgress = async (goalId: number, currentValue: number, date: string) => {
   try {
     await getDatabase().runAsync(

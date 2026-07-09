@@ -16,7 +16,7 @@ import { LineChart } from 'react-native-chart-kit';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Radius, Shadows } from '../constants/Colors';
 import { Typography } from '../constants/Typography';
-import { getGoalWithProgress } from '../database';
+import { getGoalWithProgress, updateGoalDirection } from '../database';
 import { Goal, GoalPhoto } from '../types/goals';
 import { computeProgressPercentage } from '../utils/progress';
 
@@ -65,6 +65,17 @@ export default function GoalDetailScreen() {
   useEffect(() => {
     if (goalId) fetchGoalDetail();
   }, [goalId, fetchGoalDetail]);
+
+  const handleDirectionChange = async (direction: 'up' | 'down') => {
+    if (!goal || (goal.direction ?? 'up') === direction) return;
+    try {
+      await updateGoalDirection(goal.id, direction);
+      setGoal({ ...goal, direction });
+    } catch (e) {
+      console.error('handleDirectionChange error:', e);
+      Alert.alert('Error', 'Failed to update goal type.');
+    }
+  };
 
   if (isLoading) {
     return (
@@ -133,7 +144,7 @@ export default function GoalDetailScreen() {
           </Text>
 
           <View style={styles.progressTrack}>
-            <View style={[styles.progressFill, { width: `${progressPercentage}%` as any }]} />
+            <View style={[styles.progressFill, { width: `${Math.min(progressPercentage, 100)}%` as any }]} />
           </View>
 
           <View style={styles.progressFooter}>
@@ -142,6 +153,38 @@ export default function GoalDetailScreen() {
           </View>
 
           <Text style={styles.targetDate}>Target date: {goal.targetDate}</Text>
+
+          {/* Direction toggle — lets older goals be corrected after creation */}
+          <View style={styles.directionToggle}>
+            <TouchableOpacity
+              style={[styles.directionBtn, (goal.direction ?? 'up') === 'up' && styles.directionBtnActive]}
+              onPress={() => handleDirectionChange('up')}
+              activeOpacity={0.85}
+            >
+              <MaterialIcons
+                name={'trending-up' as MaterialIconName}
+                size={16}
+                color={(goal.direction ?? 'up') === 'up' ? Colors.onPrimary : Colors.onSurfaceVariant}
+              />
+              <Text style={[styles.directionBtnText, (goal.direction ?? 'up') === 'up' && styles.directionBtnTextActive]}>
+                Higher is better
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.directionBtn, goal.direction === 'down' && styles.directionBtnActive]}
+              onPress={() => handleDirectionChange('down')}
+              activeOpacity={0.85}
+            >
+              <MaterialIcons
+                name={'trending-down' as MaterialIconName}
+                size={16}
+                color={goal.direction === 'down' ? Colors.onPrimary : Colors.onSurfaceVariant}
+              />
+              <Text style={[styles.directionBtnText, goal.direction === 'down' && styles.directionBtnTextActive]}>
+                Lower is better
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Chart */}
@@ -312,6 +355,25 @@ const styles = StyleSheet.create({
   progressPct: { fontSize: 13, fontWeight: '600', color: Colors.primary },
   progressTarget: { fontSize: 13, color: Colors.onSurfaceVariant },
   targetDate: { fontSize: 12, color: Colors.onSurfaceVariant, marginTop: 4 },
+  directionToggle: { flexDirection: 'row', gap: 8, marginTop: 14 },
+  directionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderRadius: Radius.lg,
+    backgroundColor: Colors.surfaceContainerLow,
+    gap: 6,
+  },
+  directionBtnActive: { backgroundColor: Colors.primary },
+  directionBtnText: {
+    ...Typography.labelMd,
+    color: Colors.onSurfaceVariant,
+    fontWeight: '600',
+  },
+  directionBtnTextActive: { color: Colors.onPrimary },
   chartSection: { paddingHorizontal: 20, marginBottom: 24 },
   sectionLabel: {
     fontSize: 12,
