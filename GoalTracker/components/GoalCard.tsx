@@ -74,7 +74,7 @@ const GoalCard: React.FC<GoalCardProps> = ({ goal, onDelete }) => {
           <View
             style={[
               styles.progressBarFill,
-              { width: `${goal.progressPercentage}%` }
+              { width: `${Math.min(goal.progressPercentage, 100)}%` }
             ]}
           />
         </View>

@@ -3,12 +3,15 @@ import { GoalProgress } from '../types/goals';
 export type GoalDirection = 'up' | 'down';
 
 /**
- * Compute progress toward a goal as a 0-100 percentage.
+ * Compute progress toward a goal as a percentage.
+ *
+ * Can exceed 100 when the target is beaten, so over-achievement is visible
+ * (e.g. a 39.8-min run against an under-40-min target reads 100.5%).
  *
  * - 'up' (default): higher is better. e.g. lift more, run further.
- *     pct = min(latest / target * 100, 100)
+ *     pct = latest / target * 100
  * - 'down': lower is better. e.g. faster time, lighter weight.
- *     pct = min(target / latest * 100, 100) — at-or-below target = 100%.
+ *     pct = target / latest * 100 — at target = 100%, below = over 100%.
  */
 export function computeProgressPercentage(
   latest: number,
@@ -18,11 +21,10 @@ export function computeProgressPercentage(
   if (target <= 0) return 0;
   if (direction === 'down') {
     if (latest <= 0) return 0; // no entries yet
-    if (latest <= target) return 100; // hit or beat the target
-    return Math.min((target / latest) * 100, 100);
+    return (target / latest) * 100;
   }
   // up
-  return Math.min((latest / target) * 100, 100);
+  return (latest / target) * 100;
 }
 
 /**
