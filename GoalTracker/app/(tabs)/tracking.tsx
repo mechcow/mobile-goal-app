@@ -64,8 +64,8 @@ export default function TrackingTab() {
       // Text-only fallback (no photo, or sharing unavailable)
       const goalLines = goals.map(g => `• ${g.name}: target ${g.targetNumber} ${g.targetUnit}`);
       const message = goals.length > 0
-        ? `Just logged my progress on GoalTracker! 💪\n\n${goalLines.join('\n')}`
-        : 'Just logged my progress on GoalTracker! 💪';
+        ? `Just logged my progress on GraphGains! 💪\n\n${goalLines.join('\n')}`
+        : 'Just logged my progress on GraphGains! 💪';
       await Share.share({ message });
     } catch (e) {
       console.error('handleShare error:', e);
@@ -183,7 +183,7 @@ export default function TrackingTab() {
         <View style={styles.avatarCircle}>
           <Text style={styles.avatarText}>GT</Text>
         </View>
-        <Text style={styles.appName}>GoalTracker</Text>
+        <Text style={styles.appName}>GraphGains</Text>
         <TouchableOpacity style={styles.headerAction} onPress={handleShare}>
           <MaterialIcons name={'share' as MaterialIconName} size={22} color={Colors.onSurface} />
         </TouchableOpacity>
