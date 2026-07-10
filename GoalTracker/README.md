@@ -1,6 +1,6 @@
-# Fitness Tracking / Goal Tracking App
+# GraphGains
 
-This is a fitness tracking / goal tracking app. It is built with React Native and Expo. Enter one or more fitness goals, take a photo, then track progress towards the goals. Show progress in a graph with overlay of photos during the journey.
+GraphGains is a fitness tracking / goal tracking app. It is built with React Native and Expo. Enter one or more fitness goals, take a photo, then track progress towards the goals. Show progress in a graph with overlay of photos during the journey.
 
 ## Get started
 

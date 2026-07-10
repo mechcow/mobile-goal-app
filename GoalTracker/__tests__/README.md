@@ -1,6 +1,6 @@
 # Testing Documentation
 
-This directory contains comprehensive unit tests for the GoalTracker application using Jest.
+This directory contains comprehensive unit tests for the GraphGains application using Jest.
 
 ## Test Structure
 
@@ -180,4 +180,4 @@ npm test -- --runInBand --no-cache
 - **Failing**: 0
 - **Coverage**: Database functions, business logic, core functionality
 
-All tests are currently passing and provide a solid foundation for testing the GoalTracker application's core functionality. 
+All tests are currently passing and provide a solid foundation for testing the GraphGains application's core functionality. 

@@ -66,7 +66,7 @@ export default function ProgressTab() {
 
   const handleShareProgress = async () => {
     if (goalsWithProgress.length === 0) {
-      await Share.share({ message: 'Tracking my fitness progress on GoalTracker! 💪' });
+      await Share.share({ message: 'Tracking my fitness progress on GraphGains! 💪' });
       return;
     }
     const lines = goalsWithProgress.slice(0, 3).map(g => {
@@ -74,8 +74,8 @@ export default function ProgressTab() {
       const deltaStr = delta ? ` (${delta} ${g.targetUnit} since last)` : '';
       return `• ${g.name}: ${g.latestProgress?.toFixed(1) ?? '0'} ${g.targetUnit} — ${g.progressPercentage.toFixed(0)}% of target${deltaStr}`;
     });
-    const message = `My GoalTracker Progress 💪\n\n${lines.join('\n')}`;
-    await Share.share({ message, title: 'My GoalTracker Progress' });
+    const message = `My GraphGains Progress 💪\n\n${lines.join('\n')}`;
+    await Share.share({ message, title: 'My GraphGains Progress' });
   };
 
   const fetchData = async () => {
@@ -130,7 +130,7 @@ export default function ProgressTab() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <View style={styles.avatarCircle}><Text style={styles.avatarText}>GT</Text></View>
-          <Text style={styles.appName}>GoalTracker</Text>
+          <Text style={styles.appName}>GraphGains</Text>
           <View style={{ width: 34 }} />
         </View>
         <View style={styles.loadingState}>
@@ -147,7 +147,7 @@ export default function ProgressTab() {
         <View style={styles.avatarCircle}>
           <Text style={styles.avatarText}>GT</Text>
         </View>
-        <Text style={styles.appName}>GoalTracker</Text>
+        <Text style={styles.appName}>GraphGains</Text>
         <TouchableOpacity style={styles.headerAction} onPress={handleShareProgress}>
           <MaterialIcons name={'ios-share' as MaterialIconName} size={22} color={Colors.onSurface} />
         </TouchableOpacity>

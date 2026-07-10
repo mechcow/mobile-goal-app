@@ -117,13 +117,13 @@ export default function GoalsTab() {
 
   const handleShare = async () => {
     if (goalsWithProgress.length === 0) {
-      await Share.share({ message: 'I\'m tracking my fitness goals on GoalTracker! 🎯' });
+      await Share.share({ message: 'I\'m tracking my fitness goals on GraphGains! 🎯' });
       return;
     }
     const lines = goalsWithProgress.map(g =>
       `• ${g.name}: ${g.progressPercentage.toFixed(0)}% of ${g.targetNumber} ${g.targetUnit}`
     );
-    const message = `My GoalTracker goals 🎯\n\n${lines.join('\n')}`;
+    const message = `My GraphGains goals 🎯\n\n${lines.join('\n')}`;
     await Share.share({ message });
   };
 
@@ -182,7 +182,7 @@ export default function GoalsTab() {
         <View style={styles.avatarCircle}>
           <Text style={styles.avatarText}>GT</Text>
         </View>
-        <Text style={styles.appName}>GoalTracker</Text>
+        <Text style={styles.appName}>GraphGains</Text>
         <TouchableOpacity style={styles.headerAction} onPress={handleShare}>
           <MaterialIcons name={'share' as MaterialIconName} size={22} color={Colors.onSurface} />
         </TouchableOpacity>
